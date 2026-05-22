@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NNJ Tech & Designs – Digital Solutions & Creative Design</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080c10;
+      --bg2: #0d1219;
+      --bg3: #111820;
+      --surface: #141c26;
+      --surface2: #1a2534;
+      --border: rgba(0,210,200,0.12);
+      --border2: rgba(255,255,255,0.06);
+      --cyan: #00d2c8;
+      --cyan-dim: rgba(0,210,200,0.15);
+      --cyan-glow: rgba(0,210,200,0.35);
+      --gold: #f0b429;
+      --text: #e8edf4;
+      --text-muted: #6d8099;
+      --text-dim: #99abbe;
+      --white: #fff;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 99px; }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,210,200,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,210,200,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ════════════════ NAV ════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(8,12,16,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border2);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 0.85rem 2rem;
+      background: rgba(8,12,16,0.95);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .logo-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--cyan), #0099a0);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--bg);
+      flex-shrink: 0;
+      box-shadow: 0 0 16px var(--cyan-glow);
+    }
+
+    .logo span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1px;
+      background: var(--cyan);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: var(--cyan);
+      color: var(--bg) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      font-size: 0.82rem !important;
+      transition: box-shadow 0.25s, transform 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      box-shadow: 0 0 20px var(--cyan-glow);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta::after { display: none !important; }
+
+    /* ════════════════ HERO ════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+    }
+
+    .orb1 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,210,200,0.18) 0%, transparent 70%);
+      top: -100px; right: -100px;
+    }
+
+    .orb2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(240,180,41,0.08) 0%, transparent 70%);
+      bottom: 0; left: -50px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .line2 {
+      display: block;
+      color: var(--cyan);
+    }
+
+    .hero-title .line3 {
+      display: block;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--text-dim);
+      max-width: 28rem;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--bg);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: box-shadow 0.25s, transform 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 30px var(--cyan-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-dim);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      color: var(--white);
+      background: var(--cyan-dim);
+    }
+
+    /* STATS ROW */
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border2);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-num span { color: var(--cyan); }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 0.3rem;
+    }
+
+    /* HERO RIGHT PANEL */
+    .hero-panel {
+      position: relative;
+    }
+
+    .hero-card-main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    }
+
+    .card-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .service-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .chip {
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .chip:hover { border-color: var(--cyan); color: var(--white); }
+
+    .chip-icon {
+      width: 28px; height: 28px;
+      background: var(--cyan-dim);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .location-badge {
+      margin-top: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding: 0.6rem 0.8rem;
+      background: var(--surface2);
+      border-radius: 8px;
+      border: 1px solid var(--border2);
+    }
+
+    .location-dot {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(240,180,41,0.6);
+    }
+
+    /* floating decorative card */
+    .float-card {
+      position: absolute;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.78rem;
+      right: -1.5rem;
+      top: -1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      animation: float 4s ease-in-out infinite;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .float-card2 {
+      left: -1.5rem;
+      bottom: -1.5rem;
+      top: auto;
+      right: auto;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-icon { font-size: 1.2rem; }
+    .float-text { line-height: 1.3; }
+    .float-text strong { display: block; color: var(--white); font-family: var(--font-display); font-size: 0.82rem; }
+    .float-text span { color: var(--text-muted); font-size: 0.72rem; }
+
+    /* ════════════════ SECTIONS ════════════════ */
+    section {
+      padding: 6rem 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 36rem;
+      font-weight: 300;
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0;
+    }
+
+    /* ════════════════ ABOUT ════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-left p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      font-weight: 300;
+    }
+
+    .about-left p strong {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    .mission-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .mission-block:hover { border-color: var(--cyan); }
+
+    .mission-block::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--cyan);
+      border-radius: 0 2px 2px 0;
+    }
+
+    .mission-block h4 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .mission-block p {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      font-weight: 300;
+    }
+
+    .values-list {
+      list-style: none;
+      margin-top: 1.5rem;
+    }
+
+    .values-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border2);
+    }
+
+    .values-list li:last-child { border-bottom: none; }
+
+    .val-icon {
+      width: 24px; height: 24px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* ════════════════ SERVICES ════════════════ */
+    #services { background: linear-gradient(180deg, transparent, rgba(0,210,200,0.02), transparent); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .svc-card {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .svc-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3), 0 0 30px rgba(0,210,200,0.06);
+    }
+
+    .svc-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, var(--cyan-dim) 0%, transparent 70%);
+      border-radius: 50%;
+      transform: translate(40%, 40%);
+      pointer-events: none;
+    }
+
+    .svc-num {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .svc-icon-wrap {
+      width: 48px; height: 48px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .svc-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .svc-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .svc-items {
+      list-style: none;
+    }
+
+    .svc-items li {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      padding: 0.3rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .svc-items li::before {
+      content: '→';
+      color: var(--cyan);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* ════════════════ PROJECTS ════════════════ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .proj-card {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proj-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .proj-type {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .proj-card h3 {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .proj-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .proj-arrow {
+      position: absolute;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      width: 28px; height: 28px;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .proj-card:hover .proj-arrow { opacity: 1; }
+
+    /* ════════════════ WHY US ════════════════ */
+    #why {
+      background: var(--bg2);
+      border-top: 1px solid var(--border2);
+      border-bottom: 1px solid var(--border2);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .why-left p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .why-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .why-item:hover {
+      border-color: var(--cyan);
+      background: var(--surface2);
+    }
+
+    .why-num {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1;
+      min-width: 36px;
+      opacity: 0.6;
+    }
+
+    .why-text h4 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+
+    .why-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ════════════════ CONTACT ════════════════ */
+    #contact {
+      padding-bottom: 7rem;
+    }
+
+    .contact-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+    }
+
+    .contact-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--gold), transparent);
+    }
+
+    .contact-left {
+      padding: 3rem;
+      background: linear-gradient(135deg, var(--surface2) 0%, var(--surface) 100%);
+      border-right: 1px solid var(--border2);
+    }
+
+    .contact-left h3 {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-left h3 em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    .contact-left p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .contact-right {
+      padding: 3rem;
+    }
+
+    .contact-right h4 {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .c-icon {
+      width: 36px; height: 36px;
+      background: var(--cyan-dim);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .c-info label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.15rem;
+    }
+
+    .c-info span {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface2);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      transition: border-color 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    .social-btn:hover {
+      border-color: var(--cyan);
+      color: var(--white);
+    }
+
+    /* ════════════════ FOOTER ════════════════ */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border2);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-logo span { color: var(--cyan); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* ════════════════ SCROLL ANIMATIONS ════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ════════════════ HAMBURGER ════════════════ */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text-dim);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ════════════════ RESPONSIVE ════════════════ */
+    @media (max-width: 1000px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .float-card { display: none; }
+      .about-grid, .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .contact-left { border-right: none; border-bottom: 1px solid var(--border2); }
+    }
+
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.2rem; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 60px; left: 0; right: 0;
+        background: rgba(8,12,16,0.97);
+        backdrop-filter: blur(20px);
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border2);
+        gap: 1.25rem;
+      }
+      .nav-cta { align-self: flex-start; }
+      .hamburger { display: flex; }
+      .projects-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 0; }
+      .footer-inner { flex-direction: column; gap: 0.75rem; text-align: center; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ NAV ══════════ -->
+  <nav id="navbar">
+    <div class="logo">
+      <div class="logo-icon">NJ</div>
+      NNJ <span>Tech</span> & Designs
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact" class="nav-cta">Get in touch ↗</a>
+    </div>
+    <div class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section id="hero">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-eyebrow">Gambia's Digital Solutions Partner</div>
+          <h1 class="hero-title">
+            We design,
+            <span class="line2">build & launch</span>
+            <span class="line3">digital experiences.</span>
+          </h1>
+          <p class="hero-sub">
+            Custom portals, web applications, desktop systems and brand identities —
+            crafted to help businesses and institutions in The Gambia operate smarter.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Start a project ↗</a>
+            <a href="#services" class="btn-ghost">View services</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-num">4<span>+</span></div>
+              <div class="stat-label">Core services</div>
+            </div>
+            <div>
+              <div class="stat-num">100<span>%</span></div>
+              <div class="stat-label">Custom-built</div>
+            </div>
+            <div>
+              <div class="stat-num">1<span>×</span></div>
+              <div class="stat-label">Country, global vision</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="float-card">
+            <div class="float-icon">🚀</div>
+            <div class="float-text">
+              <strong>Fast delivery</strong>
+              <span>On time, every time</span>
+            </div>
+          </div>
+          <div class="hero-card-main">
+            <div class="card-label">What we build</div>
+            <div class="service-chips">
+              <div class="chip"><div class="chip-icon">🌐</div> Web Portals</div>
+              <div class="chip"><div class="chip-icon">💻</div> Desktop Apps</div>
+              <div class="chip"><div class="chip-icon">🎨</div> Brand Identity</div>
+              <div class="chip"><div class="chip-icon">🛠</div> ICT Support</div>
+              <div class="chip"><div class="chip-icon">📱</div> UI/UX Design</div>
+              <div class="chip"><div class="chip-icon">🗄</div> Database Systems</div>
+            </div>
+            <div class="location-badge">
+              <div class="location-dot"></div>
+              Kassagne, West Coast Region, The Gambia
+            </div>
+          </div>
+          <div class="float-card float-card2">
+            <div class="float-icon">✦</div>
+            <div class="float-text">
+              <strong>Modern Tech</strong>
+              <span>Scalable & secure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Who we are</div>
+        <h2 class="section-title">Built in The Gambia.<br>Built for the world.</h2>
+        <p class="section-sub">A Gambian-based digital company combining software engineering, design thinking and technical expertise.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-left reveal">
+          <p>
+            NNJ Tech &amp; Designs helps <strong>businesses, institutions and individuals</strong> transform their operations through technology and strong visual identity. We combine technical precision with design sensibility to deliver systems that actually work — and look great doing it.
+          </p>
+          <p>
+            From lightweight offline desktop tools for offices with unstable internet, to full-scale online management portals and complete brand overhauls — we handle the full digital stack.
+          </p>
+          <div class="mission-block">
+            <h4>Mission</h4>
+            <p>Create innovative, user-friendly digital solutions that empower clients to operate efficiently and grow confidently.</p>
+          </div>
+          <div class="mission-block">
+            <h4>Vision</h4>
+            <p>Become a leading provider of software development and creative design solutions in The Gambia and beyond.</p>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <p style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.5rem;">Core values</p>
+          <ul class="values-list">
+            <li>
+              <div class="val-icon">⚡</div>
+              <div><strong style="color:var(--white);">Innovation</strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Modern, scalable digital solutions that lead, not follow.</span></div>
+            </li>
+            <li>
+              <div class="val-icon">✦</div>
+              <div><strong style="color:var(--white);">Quality</strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Polished, professional delivery in every project.</span></div>
+            </li>
+            <li>
+              <div class="val-icon">🤝</div>
+              <div><strong style="color:var(--white);">Integrity</strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Transparency and trust at every stage.</span></div>
+            </li>
+            <li>
+              <div class="val-icon">🎯</div>
+              <div><strong style="color:var(--white);">Customer Focus</strong><br><span style="font-size:0.82rem;color:var(--text-muted);">Solutions tailored to your real-world needs.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ SERVICES ══════════ -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">What we offer</div>
+        <h2 class="section-title">Services that move<br>businesses forward.</h2>
+        <p class="section-sub">From backend systems to visual identity — everything your business needs to compete digitally.</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card reveal reveal-delay-1">
+          <div class="svc-num">01</div>
+          <div class="svc-icon-wrap">💻</div>
+          <h3>Software & Application Development</h3>
+          <p>Custom-built systems designed around your exact workflows — not generic, off-the-shelf solutions.</p>
+          <ul class="svc-items">
+            <li>Web applications — dashboards, management tools, business systems</li>
+            <li>Online portals — school, HR, client, membership portals</li>
+            <li>Desktop apps — offline POS, inventory & office tools</li>
+            <li>Database-driven & integrated solutions</li>
+            <li>System upgrades and legacy integration</li>
+          </ul>
+        </div>
+        <div class="svc-card reveal reveal-delay-2">
+          <div class="svc-num">02</div>
+          <div class="svc-icon-wrap">🛠</div>
+          <h3>Digital & ICT Solutions</h3>
+          <p>Technical support that keeps your organisation running smoothly and securely.</p>
+          <ul class="svc-items">
+            <li>ICT support, troubleshooting & maintenance</li>
+            <li>System setup and hardware configuration</li>
+            <li>Software installation and optimisation</li>
+            <li>Digital transformation consultancy</li>
+            <li>IT infrastructure planning</li>
+          </ul>
+        </div>
+        <div class="svc-card reveal reveal-delay-3">
+          <div class="svc-num">03</div>
+          <div class="svc-icon-wrap">🎨</div>
+          <h3>Creative Design & Branding</h3>
+          <p>Visual identities that communicate clearly, consistently and memorably.</p>
+          <ul class="svc-items">
+            <li>Logo design and full brand identity systems</li>
+            <li>Flyers, posters and brochure design</li>
+            <li>Business cards and corporate stationery</li>
+            <li>Social media graphics and templates</li>
+            <li>Product and packaging design</li>
+          </ul>
+        </div>
+        <div class="svc-card reveal reveal-delay-4">
+          <div class="svc-num">04</div>
+          <div class="svc-icon-wrap">🌐</div>
+          <h3>Web & Digital Presence</h3>
+          <p>Modern, fast, mobile-ready websites and digital assets that represent you professionally.</p>
+          <ul class="svc-items">
+            <li>Website design and full development</li>
+            <li>UI/UX design for web and applications</li>
+            <li>Social media branding and asset creation</li>
+            <li>Digital marketing materials</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ PROJECTS ══════════ -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Selected work</div>
+        <h2 class="section-title">Projects that deliver<br>real results.</h2>
+        <p class="section-sub">A range of work spanning portals, apps, desktop tools, branding and complete digital suites.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="proj-card reveal reveal-delay-1">
+          <div class="proj-type">Portal</div>
+          <h3>School / Organisation Portal</h3>
+          <p>Secure, role-based portal managing students, staff, attendance, communication and internal workflows — designed for clarity and controlled access.</p>
+          <div class="proj-arrow">↗</div>
+        </div>
+        <div class="proj-card reveal reveal-delay-2">
+          <div class="proj-type">Web App</div>
+          <h3>Business Web Application</h3>
+          <p>Custom application automating invoicing, client management and reporting — reducing manual work and improving data accuracy.</p>
+          <div class="proj-arrow">↗</div>
+        </div>
+        <div class="proj-card reveal reveal-delay-3">
+          <div class="proj-type">Desktop</div>
+          <h3>Desktop Management System</h3>
+          <p>Lightweight offline system for inventory and sales, built for offices with limited or unstable internet connectivity.</p>
+          <div class="proj-arrow">↗</div>
+        </div>
+        <div class="proj-card reveal reveal-delay-1">
+          <div class="proj-type">Branding</div>
+          <h3>Brand Identity & Design</h3>
+          <p>Complete branding package — logo, colour palette, typography and marketing materials for a consistent visual presence across all touchpoints.</p>
+          <div class="proj-arrow">↗</div>
+        </div>
+        <div class="proj-card reveal reveal-delay-2">
+          <div class="proj-type">Website</div>
+          <h3>Modern Business Website</h3>
+          <p>Mobile-responsive website with clean UI/UX, optimised for speed and clarity, giving clients a polished online presence.</p>
+          <div class="proj-arrow">↗</div>
+        </div>
+        <div class="proj-card reveal reveal-delay-3">
+          <div class="proj-type">Integrated</div>
+          <h3>Integrated Digital Suite</h3>
+          <p>Portal, website and branded materials combined for one organisation — ensuring full alignment across all digital touchpoints.</p>
+          <div class="proj-arrow">↗</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ WHY US ══════════ -->
+  <section id="why">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-left reveal">
+          <div class="section-eyebrow">Why choose us</div>
+          <h2 class="section-title">One team.<br>The full stack.</h2>
+          <p>We bring together software engineering, ICT support and design expertise under one roof — so every part of your digital presence is cohesive, maintained and built to grow.</p>
+          <a href="#contact" class="btn-primary">Work with us ↗</a>
+        </div>
+        <div class="why-items reveal reveal-delay-2">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div class="why-text">
+              <h4>Software + Design under one roof</h4>
+              <p>No handoff chaos. Development and design speak the same language here.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div class="why-text">
+              <h4>Professional & reliable delivery</h4>
+              <p>We set clear timelines and hold to them. No surprises, no excuses.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div class="why-text">
+              <h4>Affordable, flexible pricing</h4>
+              <p>Scalable models built for Gambian businesses — value-first, no bloat.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div class="why-text">
+              <h4>Long-term client support</h4>
+              <p>We don't disappear after launch. We're your ongoing digital partner.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">05</div>
+            <div class="why-text">
+              <h4>Tailored to your real needs</h4>
+              <p>Every system is built for your specific workflows, not adapted from a template.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ CONTACT ══════════ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal" style="text-align:center; max-width:540px; margin-left:auto; margin-right:auto;">
+        <div class="section-eyebrow">Let's talk</div>
+        <h2 class="section-title">Ready to build<br>something great?</h2>
+      </div>
+      <div class="contact-wrapper reveal">
+        <div class="contact-left">
+          <h3>Let's bring your <em>next digital idea</em> to life.</h3>
+          <p>Share your challenge, idea or existing system and we'll propose a practical, modern and scalable way forward — no jargon, just results.</p>
+          <a href="mailto:your-email@example.com" class="btn-primary">Send us a message ↗</a>
+        </div>
+        <div class="contact-right">
+          <h4>Contact information</h4>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="c-icon">📍</div>
+              <div class="c-info">
+                <label>Location</label>
+                <span>Sukuta New Town, West Coast Region, The Gambia</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="c-icon">📞</div>
+              <div class="c-info">
+                <label>Telephone</label>
+                <span>+2207097747</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="c-icon">✉️</div>
+              <div class="c-info">
+                <label>Email</label>
+                <span>info@nnjtechanddesigns.com</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="c-icon">🌐</div>
+              <div class="c-info">
+                <label>Website</label>
+                <span style="color:var(--text-muted); font-style:italic;">Coming soon</span>
+              </div>
+            </div>
+          </div>
+          <div class="social-row">
+            <div class="social-btn">📘 Facebook</div>
+            <div class="social-btn">📷 Instagram</div>
+          </div>
+          <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.75rem;">@nnjtechdesigns</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">NNJ <span>Tech</span> & Designs</div>
+      <div class="footer-copy">© <span id="year"></span> NNJ Tech & Designs. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Sticky nav
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
